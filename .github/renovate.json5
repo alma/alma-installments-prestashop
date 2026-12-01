@@ -2,31 +2,7 @@
   "$schema": "https://docs.renovatebot.com/renovate-schema.json",
   "extends": [ "github>alma/renovate:defaults.json5" ],
   "reviewers": [ "team:squad-e-commerce-integrations" ],
-  "packageRules": [
-    {
-      "matchManagers": [ "composer" ],
-      "groupName": "composer updates"
-    },
-    {
-      "matchManagers": [ "composer" ],
-      "matchUpdateTypes": [ "major" ],
-      "enabled": false
-    },
-    {
-      "matchManagers": [ "dockerfile" ],
-      "matchDepNames": [ "composer" ],
-      "matchFileNames": [ "scripts/build/Dockerfile" ],
-      "enabled": false
-    },
-    {
-      "matchManagers": [ "dockerfile", "docker-compose" ],
-      "groupName": "docker updates"
-    },
-    {
-      // PHP, composer and Prestashop versions in Dockerfiles must be freezed
-      "matchManagers": [ "dockerfile" ],
-      "matchDepNames": [ "prestashop/prestashop", "php", "composer" ],
-      "enabled": false
-    }
-  ]
+  "baseBranchPatterns": [ "main" ],
+  // The plugin's dependencies are updated in the private repository, then synced here
+  "enabledManagers": [ "github-actions" ]
 }
