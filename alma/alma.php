@@ -30,7 +30,7 @@ require_once _PS_MODULE_DIR_ . 'alma/vendor/autoload.php';
 
 class Alma extends PaymentModule
 {
-    const VERSION = '4.18.0';
+    const VERSION = '4.18.1';
     const PS_ACCOUNTS_VERSION_REQUIRED = '5.3.0';
 
     public $_path;
@@ -71,7 +71,7 @@ class Alma extends PaymentModule
     {
         $this->name = 'alma';
         $this->tab = 'payments_gateways';
-        $this->version = '4.18.0';
+        $this->version = '4.18.1';
         $this->author = 'Alma';
         $this->need_instance = false;
         $this->bootstrap = true;
@@ -154,12 +154,12 @@ class Alma extends PaymentModule
     private function checkCoreInstall($coreInstall)
     {
         if (!$coreInstall) {
-            $logger = \Alma\PrestaShop\Factories\LoggerFactory::loggerClass();
-            $logger::addLog("Alma: Core module install failed (returned {$coreInstall})", 3);
+            $logger = \Alma\PrestaShop\Factories\LoggerFactory::instance();
+            $logger->error("Alma: Core module install failed (returned {$coreInstall})");
 
             if (count($this->_errors) > 0) {
                 $errors = implode(', ', $this->_errors);
-                $logger::addLog("Alma: module install errors: {$errors})", 3);
+                $logger->error("Alma: module install errors: {$errors})");
             }
 
             return false;

@@ -1,5 +1,18 @@
 # Changelog
 
+## v4.18.1 - 2026-12-10
+
+### Changes
+
+### 🐛 Bug Fixes
+
+- fix: keep data sharing enabled after saving the configuration (#189)
+- fix: log a failed installation instead of crashing, and load the widget on PrestaShop 1.7.0 (#191)
+
+#### Contributors
+
+@Benjamin-Freoua-Alma, @webaaz and @claude
+
 ## v4.18.0 - 2026-11-27
 
 ### 🚀 New Features
