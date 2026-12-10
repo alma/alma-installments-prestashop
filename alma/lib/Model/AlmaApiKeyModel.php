@@ -159,9 +159,13 @@ class AlmaApiKeyModel
     public function isSameLiveApiKeySaved()
     {
         $liveKey = $this->toolsProxy->getValue(ApiAdminFormBuilder::ALMA_LIVE_API_KEY);
-        $savedLiveKey = SettingsHelper::getLiveKey();
 
-        return $liveKey === $savedLiveKey && ConstantsHelper::OBSCURE_VALUE !== $liveKey;
+        // The form sends the obscured placeholder back when the saved key is left untouched.
+        if ($this->isObscureApiKey($liveKey)) {
+            return true;
+        }
+
+        return $liveKey === SettingsHelper::getLiveKey();
     }
 
     /**

@@ -275,10 +275,7 @@ class FrontHeaderHookController extends FrontendHookController
             // For versions 1.7.0.0 and 1.7.0.1, it was impossible to register a remote script via FrontController
             // with the new registerJavascript method, and the deprecated addJS method had been changed to be just a
             // proxy to registerJavascript...
-            $content = <<<TAG
-                    <link rel="stylesheet" href="{${ConstantsHelper::WIDGETS_CSS_URL}}">
-                    <script src="{${ConstantsHelper::WIDGETS_JS_URL}}"></script>
-TAG;
+            $content = $this->widgetsTagsForPrestashop170And171();
         }
 
         if (version_compare(_PS_VERSION_, ConstantsHelper::PRESTASHOP_VERSION_1_7_0_2, '>=')) {
@@ -287,6 +284,25 @@ TAG;
         }
 
         return $content;
+    }
+
+    /**
+     * A heredoc cannot interpolate class constants: `{${...}}` reads a variable named after the URL.
+     *
+     * @return string
+     */
+    private function widgetsTagsForPrestashop170And171()
+    {
+        return '<link rel="stylesheet" href="' . ConstantsHelper::WIDGETS_CSS_URL . '">' . "\n"
+            . '<script src="' . ConstantsHelper::WIDGETS_JS_URL . '"></script>';
+    }
+
+    /**
+     * @return string
+     */
+    private function inPageTagForPrestashop170And171()
+    {
+        return '<script src="' . ConstantsHelper::INPAGE_JS_URL . '"></script>';
     }
 
     /**
@@ -316,9 +332,7 @@ TAG;
                     // For versions 1.7.0.0 and 1.7.0.1, it was impossible to register a remote script via FrontController
                     // with the new registerJavascript method, and the deprecated addJS method had been changed to be just a
                     // proxy to registerJavascript...
-                    $content .= <<<TAG
-                    <script src="{${ConstantsHelper::INPAGE_JS_URL}}"></script>
-TAG;
+                    $content .= $this->inPageTagForPrestashop170And171();
                 }
                 if (version_compare(_PS_VERSION_, ConstantsHelper::PRESTASHOP_VERSION_1_7_0_2, '>=')) {
                     $this->controller->registerJavascript(
